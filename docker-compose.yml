@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # 1. Redpanda: ตัวกระจายคิวข้อมูลประสิทธิภาพสูงที่เบากว่าและทำงานเข้ากันได้ดีกับ Kafka API
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v23.2.1
+    container_name: fraudguard-redpanda
+    command:
+      - redpanda start
+      - --smp 1
+      - --overprovisioned
+      - --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+      - --pandaproxy-addr 0.0.0.0:28082
+      - --advertise-pandaproxy-addr localhost:28082
+    ports:
+      - "9092:9092"
+      - "28082:28082"
+      - "19644:19644"
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # 2. Redis: ฐานข้อมูล In-memory สำหรับคำนวณและประมวลผลคุณลักษณะ (Features) แบบ Real-time
+  redis:
+    image: redis:7.2-alpine
+    container_name: fraudguard-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
