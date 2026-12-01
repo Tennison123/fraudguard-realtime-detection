@@ -12,7 +12,7 @@ app = FastAPI(
 )
 
 # Configuration
-DISCORD_WEBHOOK_URL = ""  # ใส่ URL Webhook ของคุณที่นี่
+DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1577341750106919033/nCM7LYm93Xx5dRicl2XZbhCkUwnzWrzC9T7AjeMATJViXMtIlW36nfCty4l8jKcXGD1A"  # ใส่ URL Webhook ของคุณที่นี่
 ALERT_COOLDOWN_SECONDS = 30  # หน่วงเวลาไม่ให้เตือนซ้ำถี่เกินไป
 last_alert_time = 0.0
 
